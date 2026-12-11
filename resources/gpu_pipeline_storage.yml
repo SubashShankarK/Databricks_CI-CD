@@ -1,0 +1,39 @@
+resources:
+  pipelines:
+    gpu_market_pipeline:
+      name: ${var.pipeline_name}
+
+      catalog: ${var.catalog}
+      schema: bronze
+
+      serverless: true
+      edition: ADVANCED
+      channel: CURRENT
+      continuous: false
+
+      libraries:
+        - file:
+            path: ../src/gpu_market_pipeline.py
+
+      configuration:
+        pipeline.catalog: ${var.catalog}
+        gpu.source_path: ${var.source_path}
+        gpu.schema_location: ${var.schema_location}
+
+  schemas:
+    bronze:
+      name: bronze
+      catalog_name: ${var.catalog}
+    silver:
+      name: silver
+      catalog_name: ${var.catalog}
+    gold:
+      name: gold
+      catalog_name: ${var.catalog}
+
+  volumes:
+    schema_state:
+      catalog_name: ${var.catalog}
+      schema_name: default
+      name: gpu_market_pipeline_schema_state
+      volume_type: MANAGED
