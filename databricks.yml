@@ -41,7 +41,10 @@ targets:
     mode: production
     workspace:
       host: https://dbc-ae2e50e8-1010.cloud.databricks.com
-      root_path: /Workspace/Users/ksshankar171@gmail.com/.bundle/gpu_market_cicd/prod
+      root_path: /Workspace/Users/ksshankar171@gmail.com/.bundle/gpu_market_cicd/prod_v2
+    permissions:
+      - user_name: ksshankar171@gmail.com
+        level: CAN_MANAGE
     variables:
       catalog: prod
       pipeline_name: gpu_market_pipeline_prod
