@@ -1,0 +1,49 @@
+bundle:
+  name: gpu_market_cicd
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the deployed target
+  pipeline_name:
+    description: Pipeline name shown in Databricks
+  source_path:
+    description: Auto Loader input directory
+  schema_location:
+    description: Auto Loader schema inference state directory
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://dbc-ae2e50e8-1010.cloud.databricks.com
+    variables:
+      catalog: databricks_devops
+      pipeline_name: gpu_market_pipeline_dev
+      source_path: /Volumes/databricks_devops/bronze/orders
+      schema_location: /Volumes/databricks_devops/default/gpu_market_pipeline_schema_state
+
+  uat:
+    mode: production
+    workspace:
+      host: https://dbc-ae2e50e8-1010.cloud.databricks.com
+      root_path: /Workspace/Users/ksshankar171@gmail.com/.bundle/gpu_market_cicd/uat
+    variables:
+      catalog: uat
+      pipeline_name: gpu_market_pipeline_uat
+      source_path: /Volumes/databricks_devops/bronze/orders
+      schema_location: /Volumes/uat/default/gpu_market_pipeline_schema_state
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-ae2e50e8-1010.cloud.databricks.com
+      root_path: /Workspace/Users/ksshankar171@gmail.com/.bundle/gpu_market_cicd/prod
+    variables:
+      catalog: prod
+      pipeline_name: gpu_market_pipeline_prod
+      source_path: /Volumes/databricks_devops/bronze/orders
+      schema_location: /Volumes/prod/default/gpu_market_pipeline_schema_state
